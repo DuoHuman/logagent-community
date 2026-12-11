@@ -206,7 +206,7 @@ impl Database {
         }
         usage
             .by_category
-            .sort_by(|a, b| b.duration_ms.cmp(&a.duration_ms));
+            .sort_by_key(|c| std::cmp::Reverse(c.duration_ms));
         Ok(usage)
     }
 
