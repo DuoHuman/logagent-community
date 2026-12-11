@@ -1,0 +1,61 @@
+{
+  "package": {
+    "productName": "LogAgent Community",
+    "version": "0.1.0"
+  },
+  "build": {
+    "beforeDevCommand": {
+      "script": "npm run dev",
+      "cwd": "../ui",
+      "wait": false
+    },
+    "beforeBuildCommand": {
+      "script": "npm run build",
+      "cwd": "../ui"
+    },
+    "devPath": "http://127.0.0.1:1420",
+    "distDir": "../ui/dist",
+    "withGlobalTauri": true
+  },
+  "tauri": {
+    "bundle": {
+      "active": true,
+      "targets": "all",
+      "identifier": "org.logagent.community",
+      "icon": ["icons/icon.ico", "icons/icon.png"],
+      "category": "Productivity",
+      "shortDescription": "Local, open-source activity recorder",
+      "longDescription": "LogAgent Community records which application and window are active on this computer and keeps the data in a local SQLite database.",
+      "copyright": "AGPL-3.0-only",
+      "windows": {
+        "nsis": { "installMode": "currentUser" }
+      }
+    },
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:1420 http://127.0.0.1:1420; object-src 'none'; base-uri 'self'"
+    },
+    "allowlist": {
+      "all": false,
+      "shell": {
+        "all": false,
+        "open": "^(https://|mailto:)"
+      }
+    },
+    "systemTray": {
+      "iconPath": "icons/icon.png",
+      "iconAsTemplate": false
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "LogAgent Community",
+        "width": 900,
+        "height": 640,
+        "resizable": true,
+        "visible": false,
+        "center": true
+      }
+    ]
+  }
+}

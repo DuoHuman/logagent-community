@@ -1,0 +1,215 @@
+/*
+ * Design tokens for LogAgent Community.
+ *
+ * Visual direction shared with LogAgent: a deep graphite dark theme and a
+ * cool "ice" light theme, one mint-emerald accent for selection, primary
+ * actions and the key series, calm surfaces that differ by lightness, thin
+ * 1px borders and only soft shadows. Components use only these semantic
+ * tokens, never raw colour values.
+ *
+ * The light theme is the default. The dark theme applies when
+ * <html data-theme="dark"> is set (the theme provider resolves "system"
+ * to light or dark), or, before any script runs, when the system prefers
+ * dark and no theme is set yet.
+ *
+ * Contrast is checked by src/__tests__/contrast.test.ts (WCAG AA). Tested
+ * tokens are solid #rrggbb values.
+ */
+
+:root {
+  /* Surfaces: canvas -> card -> raised */
+  --bg: #f0f4f5;
+  --sidebar-bg: #e7eff1;
+  --surface: #ffffff;
+  --surface-2: #eaf1f3;
+  --surface-raised: #f9fcfc;
+  --surface-hover: #e6eef0;
+  --surface-sunken: #f4f8f9;
+  --border: #d0dee2;
+  --border-subtle: #e1eaed;
+  --border-strong: #738b93;
+
+  /* Text */
+  --text: #14282f;
+  --text-secondary: #3e5963;
+  --text-muted: #4f6670;
+
+  /* One accent: mint-emerald */
+  --accent: #00735e;
+  --accent-hover: #006352;
+  --accent-soft: #e1f1ed;
+  --on-accent: #ffffff;
+  --focus: #00735e;
+
+  /* Status */
+  --success: #147a49;
+  --warning: #7d5906;
+  --danger: #b32c49;
+  --info: #205f9d;
+  --success-soft: #e3f2ea;
+  --warning-soft: #f8f0dc;
+  --danger-soft: #f8e6ea;
+  --warning-border: #e2cc93;
+
+  /* Charts and categories (fallback palette; real categories carry their
+     own colour from the database) */
+  --cat-1: #007f68;
+  --cat-2: #2f7fd0;
+  --cat-3: #6e58d6;
+  --cat-4: #c9971f;
+  --cat-5: #14a3af;
+  --cat-6: #c8445e;
+  --cat-7: #3f78ae;
+  --cat-8: #7c8e98;
+  --chart-afk: #b5c3c9;
+  --label-productive: #147a49;
+  --label-neutral: #3f78ae;
+  --label-distractive: #c8445e;
+  --label-uncategorized: #a3b3ba;
+  --chart-empty: #e6eef0;
+
+  /* Depth: cards are flat with a soft lift, popovers float a little */
+  --shadow-card: 0 1px 2px rgb(23 35 44 / 0.04), 0 2px 10px rgb(23 35 44 / 0.05);
+  --shadow-popover: 0 12px 28px -12px rgb(20 40 47 / 0.22), 0 2px 6px rgb(20 40 47 / 0.08);
+  /* The screen's main block: a faint accent wash, 4-10% of the accent */
+  --hero-surface: radial-gradient(90% 140% at 0% 0%, rgb(0 127 104 / 0.08), transparent 60%), var(--surface);
+  --nav-active-bg: linear-gradient(90deg, rgb(0 127 104 / 0.14), rgb(0 127 104 / 0.04));
+  --nav-active-edge: rgb(0 127 104 / 0.3);
+  --backdrop: rgb(10 24 30 / 0.45);
+
+  /* Typography: Inter, then the system UI stack */
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Consolas, Menlo, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 26px;
+  --fs-page: 24px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --lh: 1.45;
+
+  /* Spacing scale (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radius: cards 12, controls 8, small marks 4-6 */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-control: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --sidebar-w: 208px;
+  --topbar-h: 56px;
+  --control-h: 36px;
+  --control-h-sm: 28px;
+  --row-h: 44px;
+  --row-h-dense: 36px;
+  --nav-item-h: 40px;
+  --card-pad: 20px;
+
+  /* Motion: minimal */
+  --dur: 120ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b141b;
+  --sidebar-bg: #0d181f;
+  --surface: #12232b;
+  --surface-2: #192c34;
+  --surface-raised: #192c34;
+  --surface-hover: #203740;
+  --surface-sunken: #0f1d24;
+  --border: #2a414a;
+  --border-subtle: #20343d;
+  --border-strong: #627d89;
+
+  --text: #e8f0f3;
+  --text-secondary: #a6bac4;
+  --text-muted: #8ea3ae;
+
+  --accent: #34e5a8;
+  --accent-hover: #66f0c2;
+  --accent-soft: #17403c;
+  --on-accent: #052619;
+  --focus: #7df2cc;
+
+  --success: #42d98b;
+  --warning: #e9bc55;
+  --danger: #ef8396;
+  --info: #63a9f5;
+  --success-soft: #183b36;
+  --warning-soft: #2f3530;
+  --danger-soft: #322b36;
+  --warning-border: #6b5a2c;
+
+  --cat-1: #34e5a8;
+  --cat-2: #63a9f5;
+  --cat-3: #9a86f5;
+  --cat-4: #e9bc55;
+  --cat-5: #13a9b6;
+  --cat-6: #ed7185;
+  --cat-7: #6f9bc8;
+  --cat-8: #8494a0;
+  --chart-afk: #3e535d;
+  --label-productive: #42d98b;
+  --label-neutral: #6f9bc8;
+  --label-distractive: #ed7185;
+  --label-uncategorized: #546773;
+  --chart-empty: #192c34;
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 2px 12px rgb(0 0 0 / 0.3);
+  --shadow-popover: 0 12px 28px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.25);
+  --hero-surface: radial-gradient(90% 140% at 0% 0%, rgb(52 229 168 / 0.1), transparent 60%), var(--surface);
+  --nav-active-bg: linear-gradient(90deg, rgb(52 229 168 / 0.2), rgb(52 229 168 / 0.06));
+  --nav-active-edge: rgb(52 229 168 / 0.38);
+  --backdrop: rgb(2 8 12 / 0.65);
+
+  color-scheme: dark;
+}
+
+/* First paint before the theme provider runs: follow the system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0b141b;
+    --sidebar-bg: #0d181f;
+    --surface: #12232b;
+    --surface-2: #192c34;
+    --surface-raised: #192c34;
+    --surface-hover: #203740;
+    --surface-sunken: #0f1d24;
+    --border: #2a414a;
+    --border-subtle: #20343d;
+    --border-strong: #627d89;
+    --text: #e8f0f3;
+    --text-secondary: #a6bac4;
+    --text-muted: #8ea3ae;
+    --accent: #34e5a8;
+    --accent-hover: #66f0c2;
+    --accent-soft: #17403c;
+    --on-accent: #052619;
+    --focus: #7df2cc;
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

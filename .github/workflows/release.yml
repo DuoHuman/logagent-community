@@ -1,0 +1,69 @@
+# Unsigned installers for a tag v*, published as a draft release.
+#
+# Nothing secret is stored in the repository. Secrets this workflow would
+# use once code signing is set up (repository settings, Secrets):
+#   TAURI_PRIVATE_KEY, TAURI_KEY_PASSWORD   Tauri updater signature (only
+#                                           if the updater is enabled)
+#   WINDOWS_CERTIFICATE, WINDOWS_CERTIFICATE_PASSWORD
+#                                           Authenticode .pfx (base64) for
+#                                           signing the Windows installer
+#   APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY,
+#   APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID  macOS signing and notarization
+# Without them the installers are built unsigned.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+          - platform: ubuntu-22.04
+          - platform: macos-latest
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+
+      - name: Linux packages for Tauri 1.x
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.0-dev libssl-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch
+        with:
+          toolchain: stable
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+
+      - name: UI dependencies
+        working-directory: ui
+        run: npm ci
+
+      # tauri.conf.json runs `npm run build` in ui/ before the Rust build.
+      - uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0.6.2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tauriScript: npx --yes @tauri-apps/cli@1
+          tagName: ${{ github.ref_name }}
+          releaseName: LogAgent Community ${{ github.ref_name }}
+          releaseBody: Unsigned build. See CHANGELOG.md for what changed.
+          releaseDraft: true
+          prerelease: false

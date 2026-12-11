@@ -1,0 +1,64 @@
+[package]
+name = "logagent-community"
+version = "0.1.0"
+description = "LogAgent Community: a local, open-source activity recorder"
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.77.2"
+publish = false
+autobins = false
+
+[lib]
+name = "logagent_community"
+path = "src/lib.rs"
+
+[[bin]]
+name = "logagent-community"
+path = "src/main.rs"
+test = false
+bench = false
+
+[build-dependencies]
+tauri-build = { version = "1.5", features = [] }
+
+[dependencies]
+tauri = { version = "1.8", features = ["system-tray", "icon-ico", "icon-png", "shell-open"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.35", features = ["rt-multi-thread", "macros", "net", "sync", "time"] }
+axum = { version = "0.7", features = ["json", "tokio", "query"] }
+tower-http = { version = "0.5", features = ["cors"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5.0"
+url = "2.5"
+log = "0.4"
+env_logger = "0.10"
+# Fetching .ics calendars from a URL; TLS through the operating system.
+ureq = { version = "2.12", default-features = false, features = ["native-tls"] }
+native-tls = "0.2"
+
+[dev-dependencies]
+tempfile = "3.10"
+tower = { version = "0.4", features = ["util"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_Globalization",
+  "Win32_Graphics_Gdi",
+  "Win32_Security",
+  "Win32_System_StationsAndDesktops",
+  "Win32_System_SystemInformation",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+winreg = "0.55"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[features]
+# Used by `tauri build` for production bundles. DO NOT REMOVE.
+custom-protocol = ["tauri/custom-protocol"]

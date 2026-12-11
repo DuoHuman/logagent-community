@@ -1,0 +1,67 @@
+# cargo-deny configuration (https://embarkstudios.github.io/cargo-deny/).
+# Run: cargo deny check
+#
+# The product is distributed under AGPL-3.0-only. Every dependency must be
+# under a license that can be combined with it: permissive licenses, and
+# MPL-2.0 (file-level copyleft, GPL-compatible). Strong-copyleft licenses
+# other than our own are not on the list and need a review first.
+
+[graph]
+all-features = false
+
+[advisories]
+version = 2
+# Tauri 1.x depends on the GTK3 stack on Linux, whose Rust bindings are
+# marked unmaintained upstream. Unmaintained notices fail only for direct
+# dependencies of this workspace; vulnerabilities fail for everything.
+unmaintained = "workspace"
+yanked = "warn"
+ignore = [
+  # Bundled SQLite before 3.54.0 can return stale page-cache memory when a
+  # crafted database and -wal pair is opened. LogAgent Community only opens
+  # its own database in its own data folder. The fix needs rusqlite 0.41
+  # (Rust 1.89, API changes): TODO before 0.2.0.
+  { id = "RUSTSEC-2026-0459", reason = "only our own database is opened; rusqlite 0.41 upgrade planned" },
+  # chrono is marked unmaintained; Tauri 1.x depends on it too. Moving to
+  # jiff or time is a separate change.
+  { id = "RUSTSEC-2026-0543", reason = "unmaintained notice only; migration planned" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+  "AGPL-3.0-only",
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "ISC",
+  "Zlib",
+  "0BSD",
+  "CC0-1.0",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "MPL-2.0",
+  "CDLA-Permissive-2.0",
+]
+
+[licenses.private]
+# Our own crate is `publish = false`; its license is checked above anyway.
+ignore = false
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+# vendor/tao is a patched copy of a crates.io crate (see NOTICE).
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break</title>
+  <style>
+    :root { color-scheme: light dark; font-family: Inter, 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; padding: 20px 24px; background: Canvas; color: CanvasText; }
+    h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+    #clock { font-size: 44px; font-variant-numeric: tabular-nums; margin: 8px 0 16px; }
+    #note { font-size: 13px; opacity: 0.7; min-height: 1.2em; margin: 0 0 12px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px;
+             border: 1px solid color-mix(in srgb, CanvasText 25%, transparent);
+             background: transparent; color: inherit; cursor: pointer; }
+    button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    button[hidden] { display: none; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    #bar, #hint { display: none; }
+
+    /* Full-screen break: calm, large countdown, nothing blocked. */
+    body.fs {
+      --fs-bg: #0b141b; --fs-text: #e8f0f3; --fs-muted: #a6bac4; --fs-accent: #34e5a8;
+      --fs-on-accent: #052619; --fs-line: #2a414a; --fs-track: #192c34;
+      height: 100vh; box-sizing: border-box; padding: 48px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden; user-select: none;
+      background: radial-gradient(70% 60% at 50% 35%, rgba(52, 229, 168, 0.08), transparent 70%), var(--fs-bg);
+      color: var(--fs-text);
+    }
+    body.fs.light {
+      --fs-bg: #f0f4f5; --fs-text: #14282f; --fs-muted: #3e5963; --fs-accent: #00745f;
+      --fs-on-accent: #ffffff; --fs-line: #d0dee2; --fs-track: #e1eaed;
+      background: radial-gradient(70% 60% at 50% 35%, rgba(0, 127, 104, 0.07), transparent 70%), var(--fs-bg);
+    }
+    body.fs h1 { font-size: 20px; font-weight: 500; letter-spacing: 0.02em; color: var(--fs-muted); margin: 0; }
+    body.fs #clock { font-size: clamp(96px, 16vw, 200px); font-weight: 600; line-height: 1.05; margin: 16px 0 8px; letter-spacing: -0.02em; }
+    body.fs #bar { display: block; width: min(420px, 60vw); height: 4px; border-radius: 999px; background: var(--fs-track); overflow: hidden; margin: 8px 0 28px; }
+    body.fs #bar > span { display: block; height: 100%; width: 0; background: var(--fs-accent); transition: width 1s linear; }
+    body.fs #note { font-size: 20px; opacity: 1; color: var(--fs-text); max-width: 36ch; line-height: 1.45; margin: 0 0 40px; }
+    body.fs .actions { justify-content: center; gap: 12px; }
+    body.fs button { font-size: 15px; padding: 10px 22px; border-radius: 8px; border-color: var(--fs-line); color: var(--fs-text); }
+    body.fs button:hover:not(:disabled) { background: color-mix(in srgb, var(--fs-text) 8%, transparent); }
+    body.fs button.primary { background: var(--fs-accent); border-color: var(--fs-accent); color: var(--fs-on-accent); font-weight: 600; }
+    body.fs button:focus-visible { outline: 2px solid var(--fs-accent); outline-offset: 3px; }
+    body.fs #hint { display: block; position: fixed; bottom: 28px; left: 0; right: 0; font-size: 13px; color: var(--fs-muted); }
+    @media (prefers-reduced-motion: reduce) { body.fs #bar > span { transition: none; } }
+  </style>
+</head>
+<body>
+  <h1 id="title">Break</h1>
+  <div id="clock">-</div>
+  <div id="bar" aria-hidden="true"><span></span></div>
+  <p id="note"></p>
+  <div class="actions">
+    <button id="start" class="primary">Start now</button>
+    <button id="finish" class="primary">Finish</button>
+    <button id="postpone">Postpone</button>
+    <button id="skip">Skip</button>
+  </div>
+  <p id="hint"></p>
+  <script src="break.js"></script>
+</body>
+</html>

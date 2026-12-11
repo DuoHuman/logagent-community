@@ -1,0 +1,24 @@
+LogAgent Community
+Licensed under the GNU Affero General Public License, version 3 (see LICENSE).
+
+Third-party code included in this repository
+============================================
+
+vendor/tao
+----------
+tao 0.16.10, the window and event-loop crate used by Tauri 1.x.
+Copyright the Tauri Programme within The Commons Conservancy and the winit
+contributors. Licensed under Apache-2.0 OR MIT; the original license files
+are kept in vendor/tao/LICENSE and vendor/tao/LICENSE.spdx.
+
+Local modification ("LogAgent patch" comments in
+vendor/tao/src/platform_impl/windows/keyboard.rs and event_loop.rs):
+on Windows, tao held its keyboard-layout and IME locks across a call to
+PeekMessageW. PeekMessageW dispatches pending sent messages (for example a
+focus change sent from another thread), which re-enter the window procedure
+and try to take the same lock, deadlocking the UI thread. The patch releases
+the lock before the call. The copy is wired in through [patch.crates-io] in
+the root Cargo.toml.
+
+Other dependencies are pulled from crates.io under their own licenses
+(listed in Cargo.lock).

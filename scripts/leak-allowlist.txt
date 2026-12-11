@@ -1,0 +1,29 @@
+# Reviewed exceptions for scripts/leak-check.sh. Format:
+#   <path> | <term> | <reason>
+#   token  | <word> | <reason>   (word removed from every line before matching)
+
+token | pulsetime | ActivityWatch API heartbeat parameter and activitywatch_events column name
+token | sync_wrapper | third-party crate name (dependency of axum) in Cargo.lock
+token | async_runtime | tauri::async_runtime module path
+token | DuoHuman/logagent-community | the public repository lives in the DuoHuman GitHub organisation (owner decision 2026-12-11)
+
+LICENSE | licens | full text of the GNU AGPL-3.0
+LICENSE | attribution | AGPL-3.0 text ("author attributions")
+NOTICE | licens | third-party license notice for vendor/tao and the project license
+README.md | licens | License section of the README
+src-tauri/Cargo.toml | licens | Cargo package license field (AGPL-3.0-only)
+docs/EXPORT_CHECKLIST.md | licens | publication checklist: confirm the license
+ui/package-lock.json | licens | npm lockfile: the license field of each third-party package
+ui/src/i18n/locales/en.json | licens | About screen: GNU AGPL-3.0 notice and the LICENSE file name
+ui/src/i18n/locales/ru.json | licens | About screen: the LICENSE file name in the AGPL-3.0 notice
+ui/src/screens/About.tsx | duohuman | About screen: the link to the separate commercial edition (owner decision)
+README.md | duohuman | "Community and LogAgent Pro" section: the link to the separate commercial edition (owner decision)
+CONTRIBUTING.md | licens | explains the Contributor License Agreement and the AGPL
+docs/CLA.md | licens | the Contributor License Agreement itself
+.github/pull_request_template.md | licens | checklist item: sign the Contributor License Agreement
+deny.toml | licens | cargo-deny configuration: the allowed dependency licenses
+CODE_OF_CONDUCT.md | attribution | Contributor Covenant 2.1 text ("Attribution" section)
+CREDITS.md | licens | third-party font credit: Inter is under the SIL Open Font License
+ui/src/screens/About.tsx | licens | About screen: the link to the LICENSE file of the public repository
+docs/CLA.md | duohuman | the CLA names the project owner, DuoHuman (owner decision 2026-12-11)
+docs/EXPORT_CHECKLIST.md | duohuman | publication checklist: the owner named in the CLA

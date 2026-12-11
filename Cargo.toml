@@ -1,0 +1,11 @@
+[workspace]
+members = ["src-tauri"]
+resolver = "2"
+
+# tao 0.16.10 (the windowing crate behind Tauri 1.x) holds keyboard-layout
+# locks across `PeekMessageW` on Windows. A focus message sent from another
+# thread re-enters the window procedure and deadlocks the UI thread. The copy
+# in vendor/tao drops the lock first; changes are marked "LogAgent patch"
+# (see NOTICE).
+[patch.crates-io]
+tao = { path = "vendor/tao" }
